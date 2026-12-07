@@ -1,3 +1,8 @@
+[![Docker Image](https://img.shields.io/badge/Docker%20Image-available-success&style=flat)](https://hub.docker.com/r/userid0x0/gitea-runner-image-containers-aio)
+[![Build](https://img.shields.io/github/actions/workflow/status/userid0x0/gitea-runner-image-containers-aio/oci-image.yml?branch=master&label=build&logo=github&style=flat)](https://github.com/userid0x0/gitea-runner-image-containers-aio/actions)
+[![Github Repo](https://img.shields.io/badge/github-repo-blue?logo=github&style=flat)](https://github.com/userid0x0/gitea-runner-image-containers-aio)
+
+
 # gitea-runner-image-containers-aio
 
 A Image overlay for Gitea Runner Images (gitea/runner-images:ubuntu-26.04) adding Podman/Buildah/Skopeo as in https://github.com/podman-container-tools/image_build.
