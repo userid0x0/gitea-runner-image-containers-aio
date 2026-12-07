@@ -164,13 +164,19 @@ RUN mkdir -p /etc/containers/storage.rootful.conf.d \
     && echo 'mount_program = "/usr/bin/fuse-overlayfs"' >> /etc/containers/storage.rootful.conf.d/20-image_build.conf \
     && echo 'mountopt = "nodev,fsync=0"' >> /etc/containers/storage.rootful.conf.d/20-image_build.conf
 
-# Force `user` to end up with UID/GID 1000, set up some ID mappings, and create
-# directories that they will need to be able to write to.
+# When RUNNER_USER is != root
+# * setup subuid/subgid with identity mapping
+# * pepare subfolders in user account
+# * prepare XDG_RUNTIME_DIR (for redhat-actions/podman-login)
+# * create a dummy .docker/config.json (for redhat-actions/podman-login)
 RUN { [ "${RUNNER_USER:-root}" = "root" ] && exit 0; } \
     || echo -e "root:1:65535\n${RUNNER_USER}:1:$(( $(id -u $RUNNER_USER) - 1 ))\n${RUNNER_USER}:$(( $(id -u $RUNNER_USER) + 1 )):64535" > /etc/subuid \
     && echo -e "root:1:65535\n${RUNNER_USER}:1:$(( $(id -g $RUNNER_USER) - 1 ))\n${RUNNER_USER}:$(( $(id -u $RUNNER_USER) + 1 )):64535" > /etc/subgid \
     && mkdir -p /home/${RUNNER_USER}/.local/share/containers \
     && mkdir -p /home/${RUNNER_USER}/.config/containers \
+    && mkdir -p /home/${RUNNER_USER}/.docker \
+    && echo -e '{ "auths": {} }' > /home/${RUNNER_USER}/.docker/config.json \
+    && chmod 600 /home/${RUNNER_USER}/.docker/config.json \
     && mkdir -p /run/user/$(id -u $RUNNER_USER) \
     && chown -R $RUNNER_USER:$RUNNER_USER /home/${RUNNER_USER} /run/user/$(id -u $RUNNER_USER)
 
