@@ -25,7 +25,7 @@ container:
 ```
 
 # Build and test using podman
-```
+```bash
 podman build --tag localhost/gitea-runner --format docker .
 podman run --rm --interactive --tty \
     --privileged --device /dev/fuse:rw --security-opt label=disable --security-opt seccomp=unconfined \
@@ -33,7 +33,7 @@ podman run --rm --interactive --tty \
 ```
 
 # Build and test using docker
-```
+```bash
 docker build --tag localhost/gitea-runner .
 docker run --rm --interactive --tty \
     --device /dev/fuse:rw --security-opt seccomp=unconfined --security-opt apparmor=unconfined
