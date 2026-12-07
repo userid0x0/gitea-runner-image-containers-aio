@@ -15,7 +15,10 @@ I used `78f87b85f3d52c35afa12777e9a76f17d441f7fd` from https://github.com/podman
 * `docker.io/userid0x0/gitea-runner-image-containers-aio:runner-26.04`
 
 # Usage with gitea-runner
-Set the following configuration for `gitea-runner` `config.yaml`
+Set the following configuration for `gitea-runner` `config.yaml`.
+
+The image is tested with the _dind_ variant of gitea-runner - compare also https://github.com/userid0x0/act_runner-docuum-dind.
+
 ```yaml
 ...
 runner:
@@ -25,6 +28,7 @@ runner:
 container:
   options: >
     --device /dev/fuse --security-opt seccomp=unconfined --security-opt apparmor=unconfined
+    --group-add <gid of group 'docker' in DinD image e.g. 1001 for userid0x0/act_runner-docuum-dind>
     # <other options>
 ...
 ```
